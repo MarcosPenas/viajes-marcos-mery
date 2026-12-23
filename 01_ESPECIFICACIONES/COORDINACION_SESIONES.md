@@ -16,7 +16,7 @@ Este archivo es un **tablón de estado activo**, no un histórico — a diferenc
 
 ## 🔒 23-dic-2026 (PC del trabajo) — VIAJE TERMINADO: APP CONGELADA COMO RECUERDO
 
-Producción = `origin/main` = `ea6b51d`. Copia idéntica en `08_Scripts/App Viajes - Vietnam y Camboya 2026 (RECUERDO)/app` y etiqueta `viaje-vietnam-camboya-2026` sobre `ea6b51d`, subida a GitHub junto con la documentación de este día. Código sin cambios. **Para el PC de casa:** `git fetch origin --tags && git reset --mixed origin/main` (nunca `--hard`). **No publicar otro destino en este repo**: carpeta y repo nuevos (`GUIA_MIGRACION_DESTINOS.md`, Parte 3).
+Copia de la app en `08_Scripts/App Viajes - Vietnam y Camboya 2026 (RECUERDO)/app` y etiqueta `viaje-vietnam-camboya-2026` sobre `ea6b51d`, subida a GitHub junto con la documentación de este día. **Para el PC de casa:** `git fetch origin --tags && git reset --mixed origin/main` (nunca `--hard`). **Publicado después, el mismo 23-dic:** `app.js?v=201` (guardar y recuperar lo que hay en cada móvil); la carpeta de recuerdo lleva ya esta versión y no queda nada pendiente de subir. **No publicar otro destino en este repo**: carpeta y repo nuevos (`GUIA_MIGRACION_DESTINOS.md`, Parte 3).
 
 ---
 

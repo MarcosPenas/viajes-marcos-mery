@@ -3719,7 +3719,13 @@ function infoTripHTML(trip) {
     ${buildReservationsHTML(trip)}
     <div class="info-h">📁 Mis documentos</div>
     <div class="info-hint">Subid cada documento a Google Drive, compartidlo y pegad aquí el enlace: un toque lo abre (con conexión; para tenerlo sin ella, guardad también el PDF en el móvil). Pasaportes y seguro, solo aquí: el repositorio de la app es público.</div>
-    ${docTilesHTML(trip)}`;
+    ${docTilesHTML(trip)}
+    <div class="info-h">💾 Copia de lo guardado en este móvil</div>
+    <div class="info-hint">${escHtml(backupSummary(DB))}. Solo está en este móvil: guardad un archivo en cada uno. Lleva los localizadores y los enlaces a los documentos, así que mejor no compartirlo.</div>
+    <div class="nn-actions">
+      <button class="nn-btn" onclick="exportBackup()">💾 Guardar copia</button>
+      <button class="nn-btn" onclick="importBackup()">📂 Recuperar copia</button>
+    </div>`;
 }
 
 function nextReservationHTML(trip) {
@@ -3951,6 +3957,77 @@ function importDocsFromHash() {
   return true;
 }
 window.addEventListener('hashchange', importDocsFromHash);
+
+// ── Copia de lo guardado en el móvil (23-dic-2026) ──
+// Notas, marcas, localizadores y enlaces a documentos solo viven en el localStorage de cada
+// móvil: se guardan en un archivo que se puede recuperar en otro móvil o en la copia del PC.
+const BACKUP_APP = 'viajes-marcos-mery';
+
+function backupSummary(db) {
+  const n = (k, one, many) => `${k} ${k === 1 ? one : many}`;
+  const places = Object.values(db.placeState || {});
+  const lists = (db.trips || []).map(t => t.tripNotes || {});
+  const sum = f => lists.reduce((acc, x) => acc + f(x), 0);
+  const done = l => (l || []).filter(i => i && i.done).length;
+  return [
+    n(sum(x => (x.freeNotes || []).length), 'nota', 'notas'),
+    n(places.filter(p => p.favorite).length, 'favorito', 'favoritos'),
+    n(places.filter(p => p.visited).length, 'lugar visitado', 'lugares visitados'),
+    n(sum(x => done(x.packingList) + done(x.preTripTasks)), 'casilla marcada', 'casillas marcadas'),
+    n(Object.values(db.bookingRefs || {}).filter(Boolean).length, 'localizador', 'localizadores'),
+    n((db.trips || []).reduce((acc, t) => acc + (t.documents || []).length, 0), 'documento', 'documentos')
+  ].join(' · ');
+}
+
+async function exportBackup() {
+  const who = prompt('¿De quién es este móvil? (para el nombre del archivo)', '');
+  if (who === null) return;
+  const slug = who.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w-]+/g, '-').slice(0, 30);
+  const d = new Date(), p2 = v => String(v).padStart(2, '0');
+  const name = `copia-viaje-${DB.trips[0].id}${slug ? '-' + slug : ''}-${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}.json`;
+  const text = JSON.stringify({ app: BACKUP_APP, savedAt: d.toISOString(), dataVersion: DATA_VERSION, db: DB }, null, 1);
+  const file = new File([text], name, { type: 'application/json' });
+  // En iPhone la app instalada no siempre deja descargar: allí, el menú Compartir › Guardar en Archivos
+  if (/iPhone|iPad/.test(navigator.userAgent) && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); return; }
+    catch (e) { if (e.name === 'AbortError') return; /* si no, se descarga */ }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file);
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  setTimeout(() => alert(`Copia guardada en Descargas:\n${name}`), 300);
+}
+
+function importBackup() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json,application/json';
+  input.onchange = async () => { if (input.files[0]) restoreBackup(await input.files[0].text()); };
+  input.click();
+}
+
+function restoreBackup(text) {
+  // Los id van dentro de los onclick: se descarta el archivo si alguno trae algo raro
+  const idsOk = o => !o || typeof o !== 'object' ||
+    ((!('id' in o) || /^[\w-]+$/.test(String(o.id))) && Object.values(o).every(idsOk));
+  let copy, fresh;
+  try {
+    copy = JSON.parse(text);
+    if (copy.app !== BACKUP_APP || !Array.isArray(copy.db.trips) || !idsOk(copy.db)) throw new Error('formato');
+    // Como al subir DATA_VERSION: itinerario de la app y, encima, lo que guardó el usuario
+    fresh = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    AppData.mergeUserState(fresh, copy.db);
+  } catch (e) { alert('Ese archivo no es una copia de esta app. No se ha cambiado nada.'); return false; }
+  const when = new Date(copy.savedAt).toLocaleDateString('es-ES');
+  if (!confirm(`Copia del ${when}:\n${backupSummary(fresh)}\n\nAhora hay aquí:\n${backupSummary(DB)}\n\n¿Sustituir lo de aquí por lo de la copia?`)) return false;
+  DB = fresh;
+  save();
+  renderDocs('viaje');
+  alert('Copia recuperada.');
+  return true;
+}
 
 // Tarjeta sugerida de Mis documentos (SUGGESTED_DOCS de js/guia.js): se crea al pegar su enlace
 function addSuggestedDoc(i) {
