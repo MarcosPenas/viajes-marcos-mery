@@ -14,6 +14,12 @@ Este archivo es un **tablón de estado activo**, no un histórico — a diferenc
 
 ---
 
+## 🔒 23-dic-2026 (PC del trabajo) — VIAJE TERMINADO: APP CONGELADA COMO RECUERDO
+
+Producción = `origin/main` = `ea6b51d`. Copia idéntica en `08_Scripts/App Viajes - Vietnam y Camboya 2026 (RECUERDO)/app` y etiqueta `viaje-vietnam-camboya-2026` sobre `ea6b51d`, subida a GitHub junto con la documentación de este día. Código sin cambios. **Para el PC de casa:** `git fetch origin --tags && git reset --mixed origin/main` (nunca `--hard`). **No publicar otro destino en este repo**: carpeta y repo nuevos (`GUIA_MIGRACION_DESTINOS.md`, Parte 3).
+
+---
+
 ## ✅ 29-oct-2026 (PC del trabajo) — PUBLICADO: pestaña «Docs» → «Info», enlace de carga de documentos y tarjetas con comisiones
 
 Marcos pidió meter, resumidos, los dos documentos de la sesión de casa del 28-oct (`MEGA\INFO_GUIA_PRACTICA_VIAJE_CLAUDE_2026.md` y `MEGA\GUIA_TARJETAS_CAJEROS_VIETNAM_CAMBOYA_2026.md`, en la raíz de MEGA, fuera del repo) y reordenar «Docs», que veía como un cajón desastre: ahora es **«Info»** con tres secciones (Mi viaje · Guía · Urgencias). Detalle en HISTORIAL 29-oct, partes 1 a 3.

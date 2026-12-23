@@ -3,6 +3,14 @@
 ---
 
 
+## 2026-12-23 (PC del trabajo) — Copia de recuerdo del viaje terminado
+
+Marcos pidió una copia exacta de la app para tenerla de recuerdo y de ejemplo, sin que las versiones de otros destinos la pisen.
+- **Comprobado:** producción y archivos locales idénticos (`index.html`, `sw.js`, `manifest.json`, CSS y los tres JS).
+- **Copia:** `08_Scripts/App Viajes - Vietnam y Camboya 2026 (RECUERDO)/app`, los 324 archivos (todo menos `.git`), comparada e idéntica, en solo lectura; `LEEME.md` al lado. Se abre con doble clic en `app/index.html` (probado en Chrome).
+- **Etiqueta de git** `viaje-vietnam-camboya-2026` sobre `ea6b51d`.
+- **Código sin cambios.** Aviso de app congelada en `CLAUDE.md`, `CONTINUIDAD.md` y `COORDINACION_SESIONES.md` (posteriores a la copia).
+
 ## 2026-10-29 (PC del trabajo) — «Docs» pasa a «Info», con Guía práctica y Urgencias (PUBLICADO el mismo día)
 
 **Contexto.** El 28-oct por la tarde, una sesión en el PC de casa dejó en la **raíz de MEGA** (fuera de la carpeta de la app y del repo) dos documentos de investigación: `INFO_GUIA_PRACTICA_VIAJE_CLAUDE_2026.md` (emergencias, fronteras, transporte, internet, dinero, con fuentes) y `GUIA_TARJETAS_CAJEROS_VIETNAM_CAMBOYA_2026.md` (tarjetas, comisiones y cajeros). No tocó la app. Revisados el 29-oct: casi todo coherente con la app y útil; dos datos discrepantes (tarjeta de llegada de Vietnam y plazo del pase de Angkor) y un error menor (dice que el impreso de María pone 22:00 para el bus Hue→Tam Coc; pone 22:30).

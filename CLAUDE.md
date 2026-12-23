@@ -4,6 +4,11 @@
 
 ## ⚠️ TAREAS PENDIENTES — HAZ ESTO PRIMERO
 
+### 0. ESTA APP ESTÁ CONGELADA (23-dic-2026): es el recuerdo del viaje a Vietnam y Camboya
+
+El viaje terminó y Marcos quiere conservarla tal cual. **No adaptar esta carpeta, este repo ni su URL a otro destino:** los móviles se actualizan solos desde producción, así que publicar aquí otro viaje pisaría el recuerdo. Un viaje nuevo va en **carpeta y repo nuevos**, siguiendo `01_ESPECIFICACIONES/GUIA_MIGRACION_DESTINOS.md` (opción A), y **antes de publicarlo** hay que separar almacenamiento y cachés (Parte 3, «Regla crítica»): si no, borraría las notas de esta app en los móviles.
+Copia de seguridad: `08_Scripts/App Viajes - Vietnam y Camboya 2026 (RECUERDO)/app` (no tocar). Etiqueta de git: `viaje-vietnam-camboya-2026`.
+
 ### 1. ~~Revocar el token de GitHub antiguo~~ — ✅ HECHO (2-oct-2026, confirmado por Marcos)
 
 El token classic ("viajes", scope `repo`, sin caducidad) que estuvo expuesto en texto plano en `CLAUDE.md`/`MEMORIA_MAESTRA.md` durante semanas y que el 2-oct-2026 bloqueó un push real (GitHub push protection) ya está **revocado** — Marcos lo borró a mano en https://github.com/settings/tokens tras confirmarlo en pantalla. El historial local también se limpió con `git filter-branch` antes del push. Si hace falta un token nuevo para un futuro push, crearlo ahí mismo (scope `repo`) y usarlo solo en el momento del push, sin guardarlo en ningún archivo del repo.
@@ -88,3 +93,10 @@ index.html               ← código activo (NO MOVER)
 manifest.json            ← código activo (NO MOVER)
 sw.js                    ← código activo (NO MOVER)
 ```
+
+## Ciclo de mejora («pasa el revisor» o «pasa el juez»)
+
+Si Marcos dice «pasa el revisor» o «pasa el juez», lee entera `08_Scripts/00_Guía Apps/GUIA_CICLO_DE_MEJORA.md`
+y aplica su ciclo a las pendientes de Mejoras de este proyecto (`01_ESPECIFICACIONES/MEJORAS.json`):
+como máximo 3 mejoras y parar, salvo que pida otra cosa. Manda lo que diga la guía. Las pruebas no abren
+ventanas, no quitan el foco, no usan el ratón ni el teclado y no suenan.

@@ -51,6 +51,8 @@
 
 **Recomendación:** opción A, y en cualquier caso **etiquetar el viaje terminado** (`git tag viaje-vietnam-camboya-2026` + push de la etiqueta) antes de empezar.
 
+**Decidido (23-dic-2026): opción A.** El viaje de Vietnam y Camboya está etiquetado y copiado en `08_Scripts/App Viajes - Vietnam y Camboya 2026 (RECUERDO)/app`. Para el viaje nuevo, partir de una copia de esa carpeta, sin editarla.
+
 ### ⚠️ Regla crítica: almacenamiento compartido en `marcospenas.github.io`
 
 GitHub Pages sirve todos los repos del usuario desde el mismo origen (`https://marcospenas.github.io/<repo>/`). Para el navegador, **dos apps en ese dominio son la misma web**:
